@@ -52,7 +52,7 @@ Sitio estático hecho con [Astro](https://astro.build) y desplegado en Vercel. N
   con `tag=tiendanovedad-20`. Cualquier otro dominio (amazon.com sin www, amazon.es, a.co…) hace fallar el build.
   Las búsquedas solo valen así: `https://www.amazon.com/s?k=BUSQUEDA&tag=tiendanovedad-20`, sin otros parámetros.
   Es el enlace que pone el bot a cada producto nuevo; cuando pegues el de SiteStripe, reemplázalo.
-- `imagen`: URL `https` o `""` (se muestra "Imagen no disponible").
+- `imagen`: URL `https` o `""` (sin foto se muestra un ícono del tipo de producto con su nombre corto; ver `src/lib/sin-foto.mjs`).
 - `destacado`: `true` lo muestra en "Productos estrella".
 - `fecha_agregado`: `AAAA-MM-DD`. "Novedades de la semana" muestra los 6 más recientes.
 - **La web no muestra precios.** No hay campo de precio (el build rechaza `precio`, `price`, `descuento`…)

@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Migas from '../../components/Migas.astro';
 import BotonAmazon from '../../components/BotonAmazon.astro';
+import SinFoto from '../../components/SinFoto.astro';
 import PrecioAmazon from '../../components/PrecioAmazon.astro';
 import TarjetaProducto from '../../components/TarjetaProducto.astro';
 import { AVISO_AFILIADO } from '../../config';
@@ -46,7 +47,7 @@ const imagenGrande = imagen ? imagenConTamano(imagen, 800) : '';
 
   <article class="seccion">
     <div class="contenedor ficha">
-      <div class="ficha__imagen">
+      <div class:list={['ficha__imagen', { 'ficha__imagen--sin-foto': !imagen }]}>
         {
           imagen ? (
             <img
@@ -60,7 +61,7 @@ const imagenGrande = imagen ? imagenConTamano(imagen, 800) : '';
               decoding="async"
             />
           ) : (
-            <span class="ficha__sin-imagen">Imagen no disponible</span>
+            <SinFoto producto={producto} etiqueta={producto.titulo} grande />
           )
         }
       </div>
@@ -133,8 +134,9 @@ const imagenGrande = imagen ? imagenConTamano(imagen, 800) : '';
     object-fit: contain;
   }
 
-  .ficha__sin-imagen {
-    color: var(--texto-tenue);
+  .ficha__imagen--sin-foto {
+    overflow: hidden;
+    padding: 0;
   }
 
   .ficha__info {

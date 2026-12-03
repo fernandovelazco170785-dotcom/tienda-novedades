@@ -1,5 +1,6 @@
 ---
 import BotonAmazon from './BotonAmazon.astro';
+import SinFoto from './SinFoto.astro';
 import {
   categoriaDe,
   formatearFecha,
@@ -23,7 +24,12 @@ const imagen = imagenDe(producto);
 ---
 
 <article class="tarjeta">
-  <a href={enlace} class="tarjeta__imagen" tabindex="-1" aria-hidden="true">
+  <a
+    href={enlace}
+    class:list={['tarjeta__imagen', { 'tarjeta__imagen--sin-foto': !imagen }]}
+    tabindex="-1"
+    aria-hidden="true"
+  >
     {
       imagen ? (
         <img
@@ -37,7 +43,7 @@ const imagen = imagenDe(producto);
           decoding="async"
         />
       ) : (
-        <span class="tarjeta__sin-imagen">Imagen no disponible</span>
+        <SinFoto producto={producto} />
       )
     }
   </a>
@@ -92,9 +98,9 @@ const imagen = imagenDe(producto);
     object-fit: contain;
   }
 
-  .tarjeta__sin-imagen {
-    color: var(--texto-tenue);
-    font-size: 0.85rem;
+  .tarjeta__imagen--sin-foto {
+    padding: 0;
+    text-decoration: none;
   }
 
   .tarjeta__cuerpo {
