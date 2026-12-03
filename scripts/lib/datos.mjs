@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import {
   asinDeUrl,
   descartadoSchema,
+  enlaceBusqueda,
   pendienteSchema,
   productoSchema,
   validarCatalogo,
@@ -118,8 +119,9 @@ export function buscarRepetido(propuesta, lista) {
 }
 
 /**
- * Mueve a products.json los pendientes que ya tienen url_afiliado,
- * y al historial los marcados como "descartado".
+ * Publica en products.json todos los pendientes y manda al historial los marcados como "descartado".
+ * Si el dueño pegó su enlace (SiteStripe), se usa ese; si no, un enlace de afiliado a la búsqueda de
+ * amazon.com con `buscar_en_amazon`, que el dueño puede cambiar después por el de SiteStripe.
  * @param {Datos} datos se modifica en el lugar
  * @param {string} hoy AAAA-MM-DD
  */
@@ -139,18 +141,15 @@ export function publicarListos(datos, hoy) {
       descartadosAhora.push(p);
       continue;
     }
-    if (!p.url_afiliado) {
-      quedan.push(p);
-      continue;
-    }
+    const url = p.url_afiliado || enlaceBusqueda(p.buscar_en_amazon);
     const candidato = {
       id: p.id,
-      asin: p.asin || asinDeUrl(p.url_afiliado) || '',
+      asin: p.asin || asinDeUrl(url) || '',
       titulo: p.titulo,
       categoria: p.categoria,
       descripcion_corta: p.descripcion_corta,
       imagen: p.imagen,
-      url_afiliado: p.url_afiliado,
+      url_afiliado: url,
       destacado: p.destacado,
       fecha_agregado: hoy,
     };
@@ -179,7 +178,8 @@ const CODIGO_ASIN = /\bB0[A-Z0-9]{8}\b/;
 
 /**
  * Agrega propuestas nuevas a pendientes.json, sin repetir nada conocido.
- * Entran siempre con asin y url_afiliado vacíos: solo el dueño los completa al pegar su enlace de SiteStripe.
+ * Entran siempre con asin y url_afiliado vacíos: Claude nunca aporta enlaces. Al publicarse, el bot les crea
+ * el enlace de búsqueda a partir de buscar_en_amazon (ver publicarListos).
  * @param {Datos} datos se modifica en el lugar
  * @param {string} categoria slug
  * @param {{ id: string, titulo: string, descripcion_corta: string, motivo: string, buscar_en_amazon: string, fuentes: string[] }[]} propuestas

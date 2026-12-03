@@ -31,8 +31,29 @@ function avisoCampoDePrecio(item) {
 }
 
 /**
+ * Enlace de afiliado a la búsqueda de Amazon: lo crea el bot para publicar sin esperar a SiteStripe.
+ * @param {string} texto lo que se busca (marca y modelo)
+ */
+export function enlaceBusqueda(texto) {
+  const k = texto.trim().replace(/\s+/g, ' ');
+  if (!k) throw new Error('el texto de búsqueda está vacío');
+  return `https://www.amazon.com/s?${new URLSearchParams({ k, tag: TAG_AFILIADO })}`;
+}
+
+/** true si es un enlace a la búsqueda de amazon.com (https://www.amazon.com/s?k=...). @param {string} valor */
+export function esEnlaceBusqueda(valor) {
+  try {
+    const url = new URL(valor);
+    return url.hostname === 'www.amazon.com' && url.pathname === '/s';
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Devuelve el problema del enlace de afiliado, o null si está bien. Solo se aceptan:
  *   • https://amzn.to/CODIGO — enlace corto de SiteStripe (tu tag va dentro del enlace).
+ *   • https://www.amazon.com/s?k=BUSQUEDA&tag=tiendanovedad-20 — búsqueda de Amazon, sin más parámetros.
  *   • https://www.amazon.com/...?tag=tiendanovedad-20 — enlace largo con tu tag a la vista.
  * Cualquier otro dominio (amazon.com sin www, amazon.es, a.co…) hace fallar el build.
  * @param {string} valor
@@ -54,6 +75,13 @@ export function problemaUrlAfiliado(valor) {
     return `el dominio "${url.hostname}" no está permitido: usa https://amzn.to/... o https://www.amazon.com/...`;
   }
   if (url.searchParams.get('tag') !== TAG_AFILIADO) return `debe llevar tag=${TAG_AFILIADO}`;
+  if (url.pathname === '/s' || url.pathname.startsWith('/s/')) {
+    // Búsqueda: exactamente /s con un solo k (no vacío) y un solo tag; nada más.
+    const claves = [...url.searchParams.keys()].sort();
+    if (url.pathname !== '/s' || claves.join(',') !== 'k,tag' || !url.searchParams.get('k')?.trim() || url.hash) {
+      return `la búsqueda debe tener la forma https://www.amazon.com/s?k=BUSQUEDA&tag=${TAG_AFILIADO}, sin otros parámetros`;
+    }
+  }
   return null;
 }
 
@@ -103,6 +131,7 @@ const campos = {
 /**
  * El ASIN depende del tipo de enlace:
  *   • amzn.to: opcional (el enlace corto no lo muestra).
+ *   • búsqueda (www.amazon.com/s?k=…): vacío, porque no apunta a un producto concreto.
  *   • www.amazon.com: se toma del enlace (/dp/ASIN). Si escribes uno, debe coincidir;
  *     si el enlace no lo trae, hay que escribirlo.
  */
@@ -112,6 +141,11 @@ const reglasAsin = (
 ) => {
   // Sin enlace (pendiente) o con un enlace inválido (ese error ya se informa) no hay nada que revisar.
   if (!p.url_afiliado || problemaUrlAfiliado(p.url_afiliado) || esEnlaceCorto(p.url_afiliado)) return;
+  if (esEnlaceBusqueda(p.url_afiliado)) {
+    // Una búsqueda no apunta a un producto concreto: un ASIN escrito a mano no se podría comprobar.
+    if (p.asin) ctx.addIssue({ code: 'custom', path: ['asin'], message: 'con un enlace de búsqueda (/s?k=…) el asin va vacío' });
+    return;
+  }
   const asinEnlace = asinDeUrl(p.url_afiliado);
   if (!asinEnlace && !p.asin) {
     ctx.addIssue({

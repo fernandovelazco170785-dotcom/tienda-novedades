@@ -3,6 +3,7 @@
 
 /** @typedef {import('./datos.mjs').Producto} Producto */
 /** @typedef {import('./datos.mjs').Pendiente} Pendiente */
+import { esEnlaceBusqueda } from '../../src/lib/esquema.mjs';
 
 /**
  * @typedef {object} Resumen
@@ -32,7 +33,7 @@ export function resumenMarkdown(r) {
   l.push(`## Actualización del catálogo · ${r.fecha}`);
   l.push('');
   l.push(
-    `**${r.publicados.length}** publicados · **${r.retirados.length}** retirados · **${r.propuestas.length}** propuestas nuevas · **${r.pendientesSinRevisar}** pendientes sin revisar`,
+    `**${r.publicados.length}** publicados · **${r.retirados.length}** retirados · **${r.propuestas.length}** propuestas nuevas · **${r.pendientesSinRevisar}** pendientes sin publicar`,
   );
   if (r.enfoque) {
     const temas = r.enfoque.temas.length ? ` · temas: ${r.enfoque.temas.map(md).join('; ')}` : '';
@@ -41,7 +42,10 @@ export function resumenMarkdown(r) {
 
   if (r.publicados.length) {
     l.push('', '### Publicados (entran a la web al hacer merge)');
-    for (const p of r.publicados) l.push(`- ${md(p.titulo)} (\`${p.categoria}\`)`);
+    for (const p of r.publicados) {
+      const enlace = esEnlaceBusqueda(p.url_afiliado) ? ' · enlace de búsqueda (cámbialo por el de SiteStripe cuando quieras)' : '';
+      l.push(`- ${md(p.titulo)} (\`${p.categoria}\`, id \`${p.id}\`)${enlace}`);
+    }
   }
 
   if (r.retirados.length) {
@@ -54,7 +58,7 @@ export function resumenMarkdown(r) {
   }
 
   if (r.propuestas.length) {
-    l.push('', '### Propuestas nuevas en `data/pendientes.json`');
+    l.push('', '### Propuestas nuevas de Claude');
     for (const p of r.propuestas) {
       l.push(`- **${md(p.titulo)}** (\`${p.categoria}\`)`);
       l.push(`  - Por qué: ${md(p.motivo)}`);
@@ -76,11 +80,10 @@ export function resumenMarkdown(r) {
   l.push(
     '',
     '### Qué sigue',
-    'Este PR se mergea solo si pasan `npm test` y `npm run build`. Las propuestas quedan en `data/pendientes.json` y no aparecen en la web hasta que tengan tu enlace.',
-    '1. **Publicar una propuesta:** edita `data/pendientes.json` en `main` y pega el enlace de SiteStripe en `url_afiliado` (y si quieres, la URL de la foto en `imagen`). Al guardar, un proceso automático la mueve a `products.json` y la publica.',
-    '2. **Descartarla:** cambia `"estado": "pendiente"` por `"estado": "descartado"`. No se volverá a proponer.',
-    '3. **Dejarla para después:** no hagas nada; se queda en pendientes y no aparece en la web.',
-    '4. Si este PR quedó abierto (por ejemplo, porque `main` cambió durante la ejecución), revisa la vista previa de Vercel y haz **merge** a mano.',
+    'Este PR se mergea solo si pasan `npm test` y `npm run build`. Las propuestas se publican con un enlace de afiliado a la búsqueda de Amazon (`https://www.amazon.com/s?k=…&tag=tiendanovedad-20`).',
+    '1. **Poner el enlace de SiteStripe:** en `main`, edita `data/products.json` y reemplaza `url_afiliado` del producto por tu enlace `https://amzn.to/…` (y si quieres, la URL de la foto en `imagen`).',
+    '2. **Quitar un producto:** bórralo de `data/products.json`.',
+    '3. Si este PR quedó abierto (por ejemplo, porque `main` cambió durante la ejecución), revisa la vista previa de Vercel y haz **merge** a mano.',
   );
 
   if (r.consumo) {

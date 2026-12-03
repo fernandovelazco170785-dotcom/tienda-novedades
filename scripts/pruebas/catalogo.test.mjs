@@ -60,7 +60,7 @@ test('el workflow ofrece "todas" más las categorías de data/categorias.json', 
   assert.equal(entradas.temas.required, false);
 });
 
-test('el CLI enfocado pide solo esa categoría y guarda las propuestas en pendientes', async () => {
+test('el CLI enfocado pide solo esa categoría y publica las propuestas con enlace de búsqueda', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'catalogo-'));
   cpSync('data', join(dir, 'data'), { recursive: true });
   // Sin pendientes: la prueba no debe depender de cuántos haya hoy en data/ (MAX_PENDIENTES limita el cupo).
@@ -122,10 +122,14 @@ test('el CLI enfocado pide solo esa categoría y guarda las propuestas en pendie
   const busqueda = peticiones[0].tools.find((t) => t.name === 'web_search');
   assert.equal(busqueda.max_uses, 10);
 
+  // La propuesta se publica en la misma ejecución, con el enlace de búsqueda armado por el bot.
   const pendientes = JSON.parse(readFileSync(join(dir, 'data', 'pendientes.json'), 'utf8'));
-  const nueva = pendientes.find((p) => p.id === 'fuente-ejemplo-750w');
+  assert.equal(pendientes.find((p) => p.id === 'fuente-ejemplo-750w'), undefined);
+  const productos = JSON.parse(readFileSync(join(dir, 'data', 'products.json'), 'utf8'));
+  const nueva = productos.find((p) => p.id === 'fuente-ejemplo-750w');
   assert.equal(nueva.categoria, 'componentes');
-  assert.equal(nueva.url_afiliado, '');
+  assert.equal(nueva.url_afiliado, 'https://www.amazon.com/s?k=fuente+Ejemplo+750W+80+Plus+Gold&tag=tiendanovedad-20');
   assert.equal(nueva.asin, '');
+  assert.equal(nueva.fecha_agregado, '2026-11-27');
   assert.match(readFileSync(join(dir, 'tmp', 'resumen.md'), 'utf8'), /Enfoque pedido: \*\*Componentes\*\* · temas: RAM DDR5/);
 });

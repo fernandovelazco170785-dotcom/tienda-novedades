@@ -1,7 +1,8 @@
 // @ts-check
 // Llamadas a la API de Claude para proponer productos por categoría.
 // Claude busca en la web (nunca en Amazon) y entrega el resultado llamando a una herramienta
-// con esquema estricto. Los ASIN y enlaces de afiliado NO salen de aquí: los pega el dueño.
+// con esquema estricto. Los ASIN y enlaces NO salen de aquí: el bot publica cada propuesta con un enlace
+// de afiliado a la búsqueda de Amazon armado con buscar_en_amazon, y el dueño puede cambiarlo por el de SiteStripe.
 
 import Anthropic from '@anthropic-ai/sdk';
 
@@ -59,7 +60,10 @@ const HERRAMIENTA_ENTREGA = {
             titulo: { type: 'string', description: 'Tipo de producto + marca + modelo + 2 o 3 datos clave.' },
             descripcion_corta: { type: 'string', description: 'Dos frases, 150 a 260 caracteres, sin precios.' },
             motivo: { type: 'string', description: 'Para el dueño: por qué lo propones ahora.' },
-            buscar_en_amazon: { type: 'string', description: 'Marca y modelo exactos para buscarlo en Amazon.' },
+            buscar_en_amazon: {
+              type: 'string',
+              description: 'Marca y modelo exactos para buscarlo en Amazon. Con esto se arma el enlace de búsqueda que se publica.',
+            },
             fuentes: {
               type: 'array',
               items: { type: 'string', format: 'uri' },
@@ -85,7 +89,7 @@ const HERRAMIENTA_ENTREGA = {
   },
 };
 
-const SISTEMA = `Eres el editor de MejorCompra, una web en español que recomienda componentes y periféricos de PC y enlaza a amazon.com (Estados Unidos) como afiliada. Cada semana propones productos para que el dueño los revise: él busca cada uno en Amazon, comprueba que exista y pega su enlace de afiliado. Nada se publica sin su aprobación.
+const SISTEMA = `Eres el editor de MejorCompra, una web en español que recomienda componentes y periféricos de PC y enlaza a amazon.com (Estados Unidos) como afiliada. Cada semana propones productos y se publican solos, con un enlace de afiliado a la búsqueda de Amazon armado con buscar_en_amazon; el dueño puede cambiarlo después por el enlace directo. Como nadie los revisa antes, cada producto tiene que existir y estar verificado.
 
 Qué buscar:
 - Novedades: productos lanzados o que llegaron a las tiendas en los últimos meses.
@@ -104,7 +108,7 @@ Cómo escribir cada propuesta:
 - descripcion_corta: dos frases (150 a 260 caracteres) en español neutro, tuteando. Explica para quién sirve y por qué, e incluye una advertencia útil si la hay (compatibilidad, requisitos). Sin superlativos vacíos ni tono de anuncio.
 - id: minúsculas, números y guiones, con marca y modelo (ej.: "ssd-samsung-990-evo-plus-2tb").
 - motivo: una frase para el dueño sobre por qué lo propones ahora (novedad, reemplazo de un modelo, muy recomendado).
-- buscar_en_amazon: marca y modelo exactos para encontrarlo en Amazon.
+- buscar_en_amazon: marca y modelo exactos (con el número de modelo si lo hay), sin palabras de relleno: es la búsqueda que verá el lector al hacer clic, así que debe llevar directo a ese producto.
 - fuentes: de 1 a 3 URL donde lo confirmaste (fabricante, reseñas, noticias). Nunca de Amazon.
 
 Retiros: revisa los productos actuales de la categoría. Propón retirar uno solo si está descontinuado, ya no se consigue o fue claramente reemplazado por un modelo nuevo, y respáldalo con una fuente. Si no hay un motivo claro, no propongas retiros.
