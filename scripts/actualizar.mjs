@@ -1,7 +1,8 @@
 // @ts-check
 // Actualización del catálogo. Dos modos:
-//   npm run actualizar   → publica pendientes con enlace + pide propuestas nuevas a Claude (usa la API)
-//   npm run publicar     → solo publica pendientes con enlace (sin API, sin costo)
+//   npm run actualizar   → publica los pendientes + pide propuestas nuevas a Claude y las publica (usa la API)
+//   npm run publicar     → solo publica los pendientes (sin API, sin costo)
+// Lo que no trae enlace de SiteStripe se publica con un enlace de afiliado a la búsqueda de amazon.com.
 // Enfoque opcional (solo en modo completo):
 //   --categoria componentes --temas "RAM DDR5 de 32 GB; fuente de poder de 750 W"
 // Escribe data/*.json y un resumen en tmp/resumen.md y tmp/resumen.json.
@@ -183,6 +184,12 @@ async function main() {
   resumen.avisos.push(...publicacion.errores);
 
   const fallaronTodas = modo === 'completo' ? await proponer(datos, config, hoy, resumen, enfoque) : false;
+  // Las propuestas recién aceptadas también se publican en esta misma ejecución.
+  if (modo === 'completo') {
+    const nuevas = publicarListos(datos, hoy);
+    resumen.publicados.push(...nuevas.publicados);
+    resumen.avisos.push(...nuevas.errores);
+  }
   resumen.pendientesSinRevisar = datos.pendientes.length;
 
   await guardarDatos(DIR_DATOS, datos);

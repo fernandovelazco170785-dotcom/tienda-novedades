@@ -8,7 +8,7 @@ Sitio estático hecho con [Astro](https://astro.build) y desplegado en Vercel. N
 | Archivo | Qué es |
 |---|---|
 | `data/products.json` | **Todos los productos publicados.** Es lo único que lee la web. |
-| `data/pendientes.json` | Productos propuestos que esperan tu enlace de afiliado. No aparecen en la web. |
+| `data/pendientes.json` | Propuestas de Claude antes de publicarse. El bot las publica en la misma ejecución con un enlace de búsqueda; las que tienen errores se quedan aquí. |
 | `data/descartados.json` | Historial de productos retirados o descartados (no se vuelven a proponer). |
 | `data/categorias.json` | Categorías (slug, nombre y descripción). |
 | `src/lib/esquema.mjs` | Reglas que valida el build: si un producto está mal, el build falla y dice por qué. |
@@ -44,11 +44,14 @@ Sitio estático hecho con [Astro](https://astro.build) y desplegado en Vercel. N
 ```
 
 - `id`: minúsculas, números y guiones. Es la URL de la ficha: `/producto/<id>/`.
-- `asin`: 10 caracteres en mayúscula. **Opcional con enlaces `amzn.to`** (puede ir `""` o no estar).
+- `asin`: 10 caracteres en mayúscula. **Opcional con enlaces `amzn.to`** (puede ir `""` o no estar);
+  **vacío con enlaces de búsqueda**.
   Con enlaces de `www.amazon.com` se toma solo del enlace (`/dp/ASIN`); si escribes uno distinto, el build falla.
 - `categoria`: el `slug` de una categoría de `data/categorias.json`.
 - `url_afiliado`: solo `https://amzn.to/CODIGO` (enlace corto de SiteStripe) o `https://www.amazon.com/...`
   con `tag=tiendanovedad-20`. Cualquier otro dominio (amazon.com sin www, amazon.es, a.co…) hace fallar el build.
+  Las búsquedas solo valen así: `https://www.amazon.com/s?k=BUSQUEDA&tag=tiendanovedad-20`, sin otros parámetros.
+  Es el enlace que pone el bot a cada producto nuevo; cuando pegues el de SiteStripe, reemplázalo.
 - `imagen`: URL `https` o `""` (se muestra "Imagen no disponible").
 - `destacado`: `true` lo muestra en "Productos estrella".
 - `fecha_agregado`: `AAAA-MM-DD`. "Novedades de la semana" muestra los 6 más recientes.
@@ -140,24 +143,29 @@ Con `--categoria auto` usa la categoría del día, como el horario diario.
 
 Cada lunes un GitHub Action ejecuta `scripts/actualizar.mjs` y abre un **Pull Request** con los cambios,
 que se mergea solo si pasan las pruebas y el build (ver [Merge automático](#merge-automático)).
-Las propuestas nuevas no aparecen en la web: quedan en `data/pendientes.json` hasta que les pongas enlace.
+Las propuestas nuevas se publican solas, con un enlace de afiliado a la búsqueda de Amazon.
 
-1. **Publica** los pendientes a los que ya pegaste enlace (pasan a `products.json` con la fecha del día).
-2. **Pide a Claude** propuestas nuevas por categoría. Claude busca en la web (nunca en Amazon) y redacta
-   título y descripción. Entran a `data/pendientes.json` **sin ASIN ni enlace**: esos los pones tú desde SiteStripe.
-   Claude no puede aportarlos: si una propuesta trae un ASIN o un enlace de Amazon en el texto, se rechaza.
+1. **Pide a Claude** propuestas nuevas por categoría. Claude busca en la web (nunca en Amazon) y redacta
+   título, descripción y el texto `buscar_en_amazon` (marca y modelo exactos). No puede aportar ASIN ni enlaces:
+   si una propuesta trae uno en el texto, se rechaza.
+2. **Publica** todos los pendientes en la misma ejecución (pasan a `products.json` con la fecha del día). Si
+   pegaste tu enlace de SiteStripe se usa ese; si no, el bot arma
+   `https://www.amazon.com/s?k=<buscar_en_amazon>&tag=tiendanovedad-20` y deja `asin` vacío.
 3. Puede **sugerir retiros** de productos descontinuados o reemplazados (máximo 2 por semana, con fuente).
    Quedan en `data/descartados.json`, desde donde se pueden devolver copiando `item` a `products.json`.
 
-### Publicar o descartar propuestas
+### Cambiar el enlace o quitar un producto
 
-En GitHub abre `data/pendientes.json` en `main` → lápiz (editar) → *Commit changes* directo a `main`:
+En GitHub abre `data/products.json` en `main` → lápiz (editar) → *Commit changes* directo a `main`:
 
-- **Publicar una propuesta:** pega el enlace de SiteStripe en `url_afiliado` (opcional: la URL de la foto en
-  `imagen`, y `"destacado": true`). Al guardar, el Action la mueve solo a `products.json`, abre un PR y lo mergea
-  si pasan las pruebas y el build. Sin usar la API.
-- **Descartarla:** cambia `"estado": "pendiente"` por `"estado": "descartado"`.
-- **Dejarla para después:** no hagas nada. Sigue en pendientes y no aparece en la web.
+- **Poner tu enlace de SiteStripe:** reemplaza el `url_afiliado` de búsqueda por tu `https://amzn.to/…`
+  (opcional: la URL de la foto en `imagen`, y `"destacado": true`). Vercel publica el cambio solo.
+- **Quitar un producto:** borra su bloque. Ojo: Claude podría volver a proponerlo más adelante; para que no
+  pase, guárdalo en `data/descartados.json` como
+  `{ "tipo": "retirado", "fecha": "AAAA-MM-DD", "motivo": "…", "fuentes": [], "item": { …el producto… } }`.
+
+Si editas `data/pendientes.json` (por ejemplo, para descartar una propuesta con `"estado": "descartado"` antes
+de que se publique), el Action la procesa solo, sin usar la API.
 
 Si un PR del catálogo queda abierto (no se pudo mergear solo), las ejecuciones siguientes suman cambios a ese
 mismo PR; también puedes editar `data/pendientes.json` en su rama. Si lo cierras sin merge, la próxima ejecución
@@ -193,7 +201,7 @@ Para apagar el merge automático sin tocar el código: Settings → Secrets and 
 | `BUSQUEDA_WEB` | `si` | `no` para que Claude use solo lo que ya sabe (más barato, menos actual). |
 | `MAX_PRODUCTOS_NUEVOS` | `6` | Propuestas nuevas por ejecución (tope 20). |
 | `MAX_POR_CATEGORIA` | `2` | Propuestas por categoría. |
-| `MAX_PENDIENTES` | `12` | Si ya hay tantos pendientes sin revisar, no se piden más (no se gasta). |
+| `MAX_PENDIENTES` | `12` | Si quedan tantos pendientes sin publicar (con errores), no se piden más (no se gasta). |
 | `MAX_RETIROS` | `2` | Retiros por ejecución. `0` = nunca quitar productos. |
 | `MAX_BUSQUEDAS_POR_CATEGORIA` | `3` | Búsquedas web por categoría. |
 | `MAX_TOKENS_RESPUESTA` | `16000` | Tope de cada respuesta de Claude (máximo 21000). |
@@ -251,7 +259,7 @@ usando el secreto `ANTHROPIC_API_KEY`. Solo responde a quienes tienen permiso de
 - **En un Pull Request:** comenta `@claude` con lo que quieres cambiar o preguntar. Sube los cambios a la
   rama de ese PR.
 - Mientras trabaja, actualiza un comentario con su avance. Cada pedido tiene un tope de 30 minutos y 40 turnos.
-- Sigue las reglas de `CLAUDE.md` (sin precios, solo enlaces permitidos, nunca inventa ASIN ni enlaces).
+- Sigue las reglas de `CLAUDE.md` (sin precios, solo enlaces permitidos, nunca inventa ASIN ni enlaces de producto).
 
 **Una sola vez:** instala la [GitHub App de Claude](https://github.com/apps/claude) en este repositorio.
 La acción la necesita para comentar, subir ramas y abrir el PR.

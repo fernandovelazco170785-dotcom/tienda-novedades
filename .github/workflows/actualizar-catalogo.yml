@@ -1,11 +1,11 @@
 # Actualiza data/*.json, abre un Pull Request y lo mergea solo si pasan npm test y npm run build.
 #
 # Cuándo corre:
-#   • Cada lunes (schedule): publica pendientes con enlace y pide propuestas nuevas a Claude.
+#   • Cada lunes (schedule): pide propuestas nuevas a Claude y las publica con un enlace de búsqueda.
 #   • A mano (Actions → Actualizar catálogo → Run workflow): "completo" o "solo_publicar" (sin costo).
 #     Opcional: enfocar las propuestas en una categoría y en temas concretos.
-#   • Cuando editas data/pendientes.json en main (o en la rama del bot): publica los que ya tienen
-#     enlace de afiliado, sin usar la API.
+#   • Cuando editas data/pendientes.json en main (o en la rama del bot): publica los pendientes (con tu
+#     enlace si lo pegaste, si no con uno de búsqueda), sin usar la API.
 #
 # El merge automático solo ocurre si main no cambió durante la ejecución, para que lo que se publica
 # sea exactamente lo que se probó. Si no se puede mergear, el PR queda abierto: las ejecuciones

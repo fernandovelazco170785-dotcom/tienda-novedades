@@ -1,8 +1,19 @@
 // Pruebas de las reglas del catálogo. Ejecuta: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { problemaUrlAfiliado, productoSchema, validarCatalogo } from '../../src/lib/esquema.mjs';
+import { cpSync, mkdtempSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import {
+  enlaceBusqueda,
+  esEnlaceBusqueda,
+  pendienteSchema,
+  problemaUrlAfiliado,
+  productoSchema,
+  validarCatalogo,
+} from '../../src/lib/esquema.mjs';
 import { agregarPropuestas, publicarListos } from '../lib/datos.mjs';
 
 const TAG = 'tag=tiendanovedad-20';
@@ -100,8 +111,8 @@ test('las propuestas de Claude entran sin asin ni enlace', () => {
   assert.ok(rechazadas.every((r) => r.includes('enlace o ASIN')));
 });
 
-test('solo se publica lo que tiene enlace pegado por el dueño', () => {
-  const pendiente = (id, url) => ({
+test('se publica todo: con el enlace del dueño si lo pegó, o con uno de búsqueda', () => {
+  const pendiente = (id, url, cambios = {}) => ({
     id,
     estado: 'pendiente',
     url_afiliado: url,
@@ -111,10 +122,11 @@ test('solo se publica lo que tiene enlace pegado por el dueño', () => {
     descripcion_corta: 'Descripción de prueba con el largo mínimo que pide el esquema.',
     destacado: false,
     asin: '',
-    buscar_en_amazon: 'prueba',
+    buscar_en_amazon: 'Logitech  G Pro X Superlight 2',
     motivo: 'prueba',
     fuentes: [],
     fecha_propuesta: '2026-10-01',
+    ...cambios,
   });
   const datos = {
     productos: [],
@@ -123,19 +135,95 @@ test('solo se publica lo que tiene enlace pegado por el dueño', () => {
       pendiente('sin-enlace', ''),
       pendiente('con-corto', 'https://amzn.to/4y3te4F'),
       pendiente('con-largo', `https://www.amazon.com/dp/B0D6NN6TM7?${TAG}`),
+      pendiente('descartado', '', { estado: 'descartado' }),
     ],
     descartados: [],
   };
-  const { publicados } = publicarListos(datos, '2026-10-03');
+  const { publicados, descartadosAhora, errores } = publicarListos(datos, '2026-10-03');
+  assert.deepEqual(errores, []);
   assert.deepEqual(
-    publicados.map((p) => [p.id, p.asin]),
+    publicados.map((p) => [p.id, p.asin, p.url_afiliado]),
     [
-      ['con-corto', ''],
-      ['con-largo', 'B0D6NN6TM7'],
+      ['sin-enlace', '', `https://www.amazon.com/s?k=Logitech+G+Pro+X+Superlight+2&${TAG}`],
+      ['con-corto', '', 'https://amzn.to/4y3te4F'],
+      ['con-largo', 'B0D6NN6TM7', `https://www.amazon.com/dp/B0D6NN6TM7?${TAG}`],
     ],
   );
-  assert.deepEqual(
-    datos.pendientes.map((p) => p.id),
-    ['sin-enlace'],
-  );
+  assert.deepEqual(descartadosAhora.map((p) => p.id), ['descartado']);
+  assert.deepEqual(datos.pendientes, []);
+});
+
+test('el enlace de búsqueda solo se acepta como www.amazon.com/s con k y tag', () => {
+  const url = enlaceBusqueda('Corsair RM750x ATX 3.1 750W');
+  assert.equal(url, `https://www.amazon.com/s?k=Corsair+RM750x+ATX+3.1+750W&${TAG}`);
+  assert.equal(problemaUrlAfiliado(url), null);
+  assert.ok(esEnlaceBusqueda(url));
+  assert.equal(problemaUrlAfiliado(enlaceBusqueda('Ryzen 7 & más #1 ?x=1')), null); // se codifica
+  assert.throws(() => enlaceBusqueda('   '), /vacío/);
+  const invalidos = [
+    `https://www.amazon.com/s?k=ssd&${TAG}&ref=nb_sb_noss`, // parámetros de más
+    `https://www.amazon.com/s?k=ssd&${TAG}&tag=otra-20`, // dos tag
+    `https://www.amazon.com/s?k=ssd&k=hdd&${TAG}`, // dos k
+    `https://www.amazon.com/s?k=&${TAG}`, // búsqueda vacía
+    `https://www.amazon.com/s?k=+&${TAG}`,
+    `https://www.amazon.com/s?${TAG}`, // sin k
+    'https://www.amazon.com/s?k=ssd', // sin tag
+    'https://www.amazon.com/s?k=ssd&tag=otra-20',
+    `https://www.amazon.com/s/?k=ssd&${TAG}`, // otra ruta
+    `https://www.amazon.com/s/ref=nb?k=ssd&${TAG}`,
+    `https://www.amazon.com/s?k=ssd&${TAG}#x`,
+    `https://amazon.com/s?k=ssd&${TAG}`, // sin www
+    `https://www.amazon.es/s?k=ssd&${TAG}`,
+    `http://www.amazon.com/s?k=ssd&${TAG}`,
+  ];
+  for (const u of invalidos) assert.notEqual(problemaUrlAfiliado(u), null, u);
+  // Los enlaces normales de producto siguen igual, también con un slug que empieza con "s".
+  assert.equal(problemaUrlAfiliado(`https://www.amazon.com/samsung-ssd/dp/B0DHLCRF91?${TAG}`), null);
+});
+
+test('con enlace de búsqueda el asin va vacío, y el de SiteStripe lo reemplaza sin problema', () => {
+  const busqueda = enlaceBusqueda('Razer Viper V3 Pro');
+  assert.equal(productoSchema.parse(producto({ url_afiliado: busqueda, asin: '' })).asin, '');
+  assert.equal(productoSchema.safeParse(producto({ url_afiliado: busqueda, asin: 'B0D6NN6TM7' })).success, false);
+  // El dueño pega su enlace corto encima del de búsqueda: sigue siendo válido.
+  assert.equal(productoSchema.parse(producto({ url_afiliado: 'https://amzn.to/45KAQNb' })).url_afiliado, 'https://amzn.to/45KAQNb');
+  // Un pendiente también acepta el enlace de búsqueda.
+  const pend = {
+    id: 'p',
+    estado: 'pendiente',
+    url_afiliado: busqueda,
+    imagen: '',
+    titulo: 'Mouse de prueba inalámbrico',
+    categoria: 'perifericos',
+    descripcion_corta: 'Descripción de prueba con el largo mínimo que pide el esquema.',
+    destacado: false,
+    asin: '',
+    buscar_en_amazon: 'Razer Viper V3 Pro',
+    motivo: 'prueba',
+    fuentes: [],
+    fecha_propuesta: '2026-10-01',
+  };
+  assert.equal(pendienteSchema.safeParse(pend).success, true);
+});
+
+test('npm run publicar publica los pendientes reales de data/ con enlaces válidos', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'publicar-'));
+  cpSync('data', join(dir, 'data'), { recursive: true });
+  const antes = JSON.parse(readFileSync(join(dir, 'data', 'pendientes.json'), 'utf8'));
+  const productosAntes = JSON.parse(readFileSync(join(dir, 'data', 'products.json'), 'utf8'));
+  await promisify(execFile)(process.execPath, ['scripts/actualizar.mjs', '--modo', 'solo_publicar'], {
+    env: { ...process.env, CATALOGO_DIR: join(dir, 'data'), RESUMEN_DIR: join(dir, 'tmp'), FECHA_HOY: '2026-12-03' },
+  });
+  const productos = JSON.parse(readFileSync(join(dir, 'data', 'products.json'), 'utf8'));
+  const categorias = JSON.parse(readFileSync(join(dir, 'data', 'categorias.json'), 'utf8'));
+  assert.deepEqual(JSON.parse(readFileSync(join(dir, 'data', 'pendientes.json'), 'utf8')), []);
+  const pendientesActivos = antes.filter((p) => p.estado === 'pendiente');
+  assert.equal(productos.length, productosAntes.length + pendientesActivos.length);
+  for (const p of pendientesActivos) {
+    const publicado = productos.find((x) => x.id === p.id);
+    assert.ok(publicado, p.id);
+    assert.equal(publicado.url_afiliado, p.url_afiliado || enlaceBusqueda(p.buscar_en_amazon));
+  }
+  // El catálogo resultante pasa las mismas reglas que el build.
+  assert.equal(validarCatalogo(productos, categorias).productos.length, productos.length);
 });
