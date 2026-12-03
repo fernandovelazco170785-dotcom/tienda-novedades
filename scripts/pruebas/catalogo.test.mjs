@@ -1,7 +1,7 @@
 // Enfoque opcional de "Actualizar catálogo": una categoría y temas concretos.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cpSync, mkdtempSync, readFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -63,6 +63,8 @@ test('el workflow ofrece "todas" más las categorías de data/categorias.json', 
 test('el CLI enfocado pide solo esa categoría y guarda las propuestas en pendientes', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'catalogo-'));
   cpSync('data', join(dir, 'data'), { recursive: true });
+  // Sin pendientes: la prueba no debe depender de cuántos haya hoy en data/ (MAX_PENDIENTES limita el cupo).
+  writeFileSync(join(dir, 'data', 'pendientes.json'), '[]\n');
   const peticiones = [];
   const propuesta = {
     id: 'fuente-ejemplo-750w',
