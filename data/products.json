@@ -97,5 +97,115 @@
     "url_afiliado": "https://amzn.to/4qAGhrC",
     "destacado": true,
     "fecha_agregado": "2026-08-23"
+  },
+  {
+    "id": "monitor-benq-gw2486tc",
+    "asin": "",
+    "titulo": "Monitor BenQ GW2486TC de 23,8\" Full HD IPS, 100 Hz, USB-C y soporte ajustable",
+    "categoria": "monitores",
+    "descripcion_corta": "Es una buena segunda pantalla para tu portátil: con un solo cable USB-C recibes imagen y carga, y además tiene altavoces y soporte ergonómico. Es 1080p, así que sirve para ofimática y no para edición exigente.",
+    "imagen": "",
+    "url_afiliado": "https://www.amazon.com/s?k=BenQ+GW2486TC&tag=tiendanovedad-20",
+    "destacado": false,
+    "fecha_agregado": "2026-12-03"
+  },
+  {
+    "id": "monitor-gamer-aoc-q27g3xmn",
+    "asin": "",
+    "titulo": "Monitor gamer AOC Q27G3XMN de 27\" QHD, 180 Hz, Mini LED con HDR",
+    "categoria": "monitores",
+    "descripcion_corta": "Te ofrece 1440p, 180 Hz y retroiluminación Mini LED con atenuación local, así que el HDR se nota de verdad en juegos y películas. El panel es VA y no trae USB-C: se conecta por HDMI o DisplayPort.",
+    "imagen": "",
+    "url_afiliado": "https://www.amazon.com/s?k=AOC+Q27G3XMN&tag=tiendanovedad-20",
+    "destacado": false,
+    "fecha_agregado": "2026-12-03"
+  },
+  {
+    "id": "ssd-portatil-samsung-p9-usb4",
+    "asin": "",
+    "titulo": "SSD portátil Samsung Portable SSD P9, USB4, hasta 4.000 MB/s, de 1 a 8 TB",
+    "categoria": "almacenamiento",
+    "descripcion_corta": "Si tu equipo tiene puerto USB4 o Thunderbolt, llega hasta 4.000 MB/s de lectura, ideal para editar video o mover proyectos grandes. En puertos USB 3.2 funciona, pero bastante más lento, así que revisa tu PC antes.",
+    "imagen": "",
+    "url_afiliado": "https://www.amazon.com/s?k=Samsung+Portable+SSD+P9+USB4&tag=tiendanovedad-20",
+    "destacado": false,
+    "fecha_agregado": "2026-12-03"
+  },
+  {
+    "id": "ssd-portatil-samsung-t9",
+    "asin": "",
+    "titulo": "SSD portátil Samsung T9, USB 3.2 Gen 2x2, 2.000 MB/s, resistente a caídas",
+    "categoria": "almacenamiento",
+    "descripcion_corta": "Alcanza 2.000 MB/s de lectura y escritura en puertos USB 3.2 Gen 2x2 (20 Gbps) y aguanta caídas de unos 3 metros. Si tu PC solo tiene USB 3.2 Gen 2, rendirá cerca de la mitad; verifica el puerto.",
+    "imagen": "",
+    "url_afiliado": "https://www.amazon.com/s?k=Samsung+T9+Portable+SSD&tag=tiendanovedad-20",
+    "destacado": false,
+    "fecha_agregado": "2026-12-03"
+  },
+  {
+    "id": "cpu-amd-ryzen-7-9850x3d",
+    "asin": "",
+    "titulo": "Procesador AMD Ryzen 7 9850X3D, 8 núcleos y 16 hilos, 3D V-Cache, AM5",
+    "categoria": "componentes",
+    "descripcion_corta": "Pensado para quien arma un PC para jugar: la caché 3D V-Cache le da de los mejores FPS en juegos y usa la plataforma AM5 con DDR5. No trae disipador, así que súmale uno de torre o una refrigeración líquida.",
+    "imagen": "",
+    "url_afiliado": "https://www.amazon.com/s?k=AMD+Ryzen+7+9850X3D&tag=tiendanovedad-20",
+    "destacado": false,
+    "fecha_agregado": "2026-12-03"
+  },
+  {
+    "id": "ram-patriot-viper-venom-ddr5-6000-cl30-32gb",
+    "asin": "",
+    "titulo": "Memoria RAM Patriot Viper Venom 32 GB (2x16 GB) DDR5 6000 MHz CL30, XMP 3.0 y EXPO",
+    "categoria": "componentes",
+    "descripcion_corta": "Kit DDR5 de 6000 MHz con latencia CL30, una combinación que rinde muy bien con Ryzen 9000 y también con Intel Core Ultra. Trae perfiles XMP 3.0 y EXPO: actívalo en la BIOS o funcionará a menor velocidad.",
+    "imagen": "",
+    "url_afiliado": "https://www.amazon.com/s?k=Patriot+Viper+Venom+DDR5+32GB+%282x16GB%29+6000MHz+CL30+PVV532G600C30K&tag=tiendanovedad-20",
+    "destacado": false,
+    "fecha_agregado": "2026-12-03"
+  },
+  {
+    "id": "placa-madre-msi-mag-b850-tomahawk-max-wifi",
+    "asin": "",
+    "titulo": "Placa madre MSI MAG B850 Tomahawk MAX WiFi, AM5, ATX, Wi-Fi 7 y PCIe 5.0",
+    "categoria": "componentes",
+    "descripcion_corta": "Sirve para armar un equipo con Ryzen 9000 sin pagar por un chipset X870: tiene una alimentación robusta, cuatro ranuras M.2, Wi-Fi 7 y red de 5 Gb. Es formato ATX, así que revisa que quepa en tu gabinete.",
+    "imagen": "",
+    "url_afiliado": "https://www.amazon.com/s?k=MSI+MAG+B850+Tomahawk+MAX+WiFi&tag=tiendanovedad-20",
+    "destacado": false,
+    "fecha_agregado": "2026-12-03"
+  },
+  {
+    "id": "placa-madre-asus-tuf-gaming-b860-plus-wifi",
+    "asin": "",
+    "titulo": "Placa madre ASUS TUF Gaming B860-PLUS WiFi, LGA 1851, ATX, Wi-Fi 7 y PCIe 5.0",
+    "categoria": "componentes",
+    "descripcion_corta": "Base sólida para un Intel Core Ultra 200, con tres ranuras M.2, Wi-Fi 7, red de 2,5 Gb y USB-C de 20 Gbps. Si tu Core Ultra lleva el sufijo F, no tiene gráficos integrados y necesitarás una tarjeta de video.",
+    "imagen": "",
+    "url_afiliado": "https://www.amazon.com/s?k=ASUS+TUF+Gaming+B860-PLUS+WiFi&tag=tiendanovedad-20",
+    "destacado": false,
+    "fecha_agregado": "2026-12-03"
+  },
+  {
+    "id": "gpu-xfx-swift-radeon-rx-9070-16gb",
+    "asin": "",
+    "titulo": "Tarjeta gráfica XFX Swift AMD Radeon RX 9070, 16 GB GDDR6, PCIe 5.0",
+    "categoria": "componentes",
+    "descripcion_corta": "Sirve para jugar en 1440p con calidad alta, y sus 16 GB de memoria dan margen para los juegos nuevos. Es una tarjeta grande: mide el espacio libre en tu gabinete y usa una fuente de al menos 650 W.",
+    "imagen": "",
+    "url_afiliado": "https://www.amazon.com/s?k=XFX+Swift+AMD+Radeon+RX+9070+16GB&tag=tiendanovedad-20",
+    "destacado": false,
+    "fecha_agregado": "2026-12-03"
+  },
+  {
+    "id": "fuente-corsair-rm750x-atx-3-1",
+    "asin": "",
+    "titulo": "Fuente de poder Corsair RM750x de 750 W, 80 Plus Gold, totalmente modular, ATX 3.1",
+    "categoria": "componentes",
+    "descripcion_corta": "Fuente totalmente modular con conector 12V-2x6 nativo para gráficas actuales y garantía de 10 años. Da margen para un Ryzen o un Core Ultra de gama media con una gráfica como la RX 9070. Fíjate en que sea la versión ATX 3.1.",
+    "imagen": "",
+    "url_afiliado": "https://www.amazon.com/s?k=Corsair+RM750x+ATX+3.1+750W+80+Plus+Gold+fully+modular&tag=tiendanovedad-20",
+    "destacado": false,
+    "fecha_agregado": "2026-12-03"
   }
 ]
