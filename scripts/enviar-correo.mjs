@@ -8,6 +8,7 @@
 //                      que Resend solo deja enviar al correo de tu propia cuenta de Resend.
 // Las pone el workflow: RESULTADO (success | failure | cancelled), HAY_CAMBIOS, PR_URL, RUN_URL.
 
+import { fechaDeHoy } from './lib/fecha.mjs';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { armarCorreo, enviarConResend, validarDestinatarios } from './lib/correo.mjs';
@@ -45,7 +46,7 @@ async function main() {
     resultado,
     prUrl: env.PR_URL,
     runUrl: env.RUN_URL,
-    hoy: new Date().toISOString().slice(0, 10),
+    hoy: fechaDeHoy(),
   });
   const de = (env.CORREO_REMITENTE ?? '').trim() || 'MejorCompra <onboarding@resend.dev>';
   const id = await enviarConResend({ apiKey, de, para, correo });

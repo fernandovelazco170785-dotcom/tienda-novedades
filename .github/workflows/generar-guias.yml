@@ -3,6 +3,8 @@
 #
 # • Todos los días a las 6:00 de Lima (11:00 UTC): 2 guías de una categoría que rota cada día.
 #   Claude elige los temas y prioriza los productos del catálogo con menos guías.
+#   GitHub suele lanzar los horarios con horas de atraso; la categoría se elige con la fecha de Lima,
+#   así que una ejecución que arranca de noche sigue contando para ese día (scripts/lib/fecha.mjs).
 # • A mano: Actions → Generar guías de compra → Run workflow → categoría, cantidad y temas opcionales.
 #
 # Cada guía se valida con las mismas reglas del build; si no cumple, se le pide a Claude que la corrija
@@ -109,7 +111,7 @@ jobs:
           git commit -m "Guías de compra generadas: $CATEGORIA"
           git push origin "HEAD:$RAMA"
           gh pr create --base "$BASE" --head "$RAMA" \
-            --title "Guías de compra: $CATEGORIA ($(date -u +%F))" \
+            --title "Guías de compra: $CATEGORIA ($(TZ=America/Lima date +%F))" \
             --body-file tmp/resumen-guias.md
           gh pr edit "$RAMA" --add-assignee "$DUENO" || echo "::warning::No se pudo asignar el PR a $DUENO."
 

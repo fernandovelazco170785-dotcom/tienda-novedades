@@ -31,7 +31,7 @@ export function tipoDeProducto(producto) {
 // Palabras genéricas del inicio del título ("Placa madre", "Mouse gamer inalámbrico"…): no son el nombre.
 const DESCRIPTORES = new Set(
   `procesador memoria memorias ram placa madre base tarjeta gráfica grafica de video fuente poder alimentación
-  monitor gamer gaming portátil portatil externo ssd disco duro sólido mouse ratón teclado mecánico mecanico
+  monitor gamer gaming portátil portatil externo interno unidad ssd nvme m.2 sata disco duro sólido mouse ratón teclado mecánico mecanico
   inalámbrico inalambrico usb 2.0 3.0 3.1 3.2 pendrive para con y`.split(/\s+/),
 );
 

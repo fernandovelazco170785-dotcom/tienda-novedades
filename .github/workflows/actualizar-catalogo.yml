@@ -133,7 +133,7 @@ jobs:
             echo "Sin cambios en el catálogo."
             echo "hay_cambios=no" >> "$GITHUB_OUTPUT"
           else
-            git commit -m "Catálogo: actualización ($MODO) $(date -u +%F)"
+            git commit -m "Catálogo: actualización ($MODO) $(TZ=America/Lima date +%F)"
             echo "hay_cambios=si" >> "$GITHUB_OUTPUT"
           fi
           if [ "$PR_ABIERTO" = "si" ]; then
@@ -156,7 +156,7 @@ jobs:
             gh pr comment "$RAMA" --body-file tmp/resumen.md || echo "::warning::No hay un PR abierto para $RAMA; los cambios quedaron en la rama."
           else
             gh pr create --base "$BASE" --head "$RAMA" \
-              --title "Actualización del catálogo ($(date -u +%F))" \
+              --title "Actualización del catálogo ($(TZ=America/Lima date +%F))" \
               --body-file tmp/resumen.md
             # Asignarte el PR hace que GitHub te avise directamente.
             gh pr edit "$RAMA" --add-assignee "$DUENO" || echo "::warning::No se pudo asignar el PR a $DUENO."
