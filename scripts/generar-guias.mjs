@@ -9,6 +9,7 @@
 // MAX_BUSQUEDAS_POR_CATEGORIA como búsquedas por guía, CLAUDE_MODELO, CLAUDE_ESFUERZO, BUSQUEDA_WEB).
 // Escribe un resumen con el costo estimado en tmp/resumen-guias.md y tmp/resumen-guias.json.
 
+import { fechaDeHoy } from './lib/fecha.mjs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -31,15 +32,6 @@ import { validarGuias } from '../src/lib/guias-reglas.mjs';
 const DIR_DATOS = process.env.CATALOGO_DIR || 'data';
 const DIR_GUIAS = process.env.GUIAS_DIR || 'src/content/guias';
 const DIR_RESUMEN = process.env.RESUMEN_DIR || 'tmp';
-
-function fechaDeHoy() {
-  const fija = process.env.FECHA_HOY; // solo para pruebas
-  if (fija) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(fija)) throw new Error('FECHA_HOY debe tener el formato AAAA-MM-DD');
-    return fija;
-  }
-  return new Date().toISOString().slice(0, 10);
-}
 
 async function main() {
   const { values } = parseArgs({

@@ -7,6 +7,7 @@
 //   --categoria componentes --temas "RAM DDR5 de 32 GB; fuente de poder de 750 W"
 // Escribe data/*.json y un resumen en tmp/resumen.md y tmp/resumen.json.
 
+import { fechaDeHoy } from './lib/fecha.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -31,15 +32,6 @@ import { leerEnfoque, limitesConEnfoque } from './lib/enfoque.mjs';
 
 const DIR_DATOS = process.env.CATALOGO_DIR || 'data';
 const DIR_RESUMEN = process.env.RESUMEN_DIR || 'tmp';
-
-function fechaDeHoy() {
-  const fija = process.env.FECHA_HOY; // solo para pruebas
-  if (fija) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(fija)) throw new Error('FECHA_HOY debe tener el formato AAAA-MM-DD');
-    return fija;
-  }
-  return new Date().toISOString().slice(0, 10);
-}
 
 /**
  * Pide propuestas a Claude categoría por categoría, respetando todos los límites.
