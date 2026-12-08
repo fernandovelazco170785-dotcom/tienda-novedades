@@ -4,6 +4,8 @@ descripcion: "Forma y agarre, peso, DPI, 2,4 GHz o Bluetooth y si de verdad vale
 busqueda: "cómo elegir mouse gamer inalámbrico"
 categoria: perifericos
 productos:
+  - id: mouse-razer-viper-v4-pro
+    motivo: "La opción más nueva de la línea Viper: unos 49 gramos, sensor Focus Pro 50K de tercera generación y 8000 Hz con su receptor de 2,4 GHz. Según Razer, hasta 180 horas de batería a 1000 Hz y unas 45 a 8000 Hz. También funciona con cable USB-C."
   - id: mouse-razer-viper-v3-pro
     motivo: "Pesa 54 gramos, usa un sensor de hasta 35.000 DPI y trae en la caja el receptor que le permite llegar a 8000 Hz. Razer indica hasta 95 horas de batería a 1000 Hz y unas 17 horas a 8000 Hz."
 faq:
@@ -82,8 +84,10 @@ Las patas, o **skates**, de PTFE hacen que el mouse se deslice con suavidad; con
 - **Ignorar el mousepad.** Un buen mouse sobre una superficie irregular rinde como uno mediocre.
 - **Comprar sin revisar los botones laterales si eres zurdo.** Muchos modelos simétricos solo tienen botones del lado izquierdo.
 
-## El mouse de la selección
+## Los mouses de la selección
 
-El **Razer Viper V3 Pro** está pensado para juegos competitivos: pesa 54 gramos, usa el sensor Focus Pro de hasta 35.000 DPI, tiene switches ópticos y trae en la caja el receptor HyperPolling que le permite llegar a 8000 Hz en modo inalámbrico. Con cable funciona hasta 1000 Hz, ideal para seguir jugando mientras carga. Si buscas un mouse liviano para shooters y quieres la opción de probar polling rates altos, es una de las alternativas más completas.
+El [Razer Viper V4 Pro](/producto/mouse-razer-viper-v4-pro/) es el sucesor del V3 Pro y la opción más nueva de la línea. Baja a unos 49 gramos, estrena el sensor Focus Pro 50K de tercera generación (hasta 50.000 DPI) y llega a 8000 Hz con el receptor de 2,4 GHz que trae en la caja. La batería es la mejora más notoria: según Razer, hasta 180 horas a 1000 Hz y unas 45 horas a 8000 Hz, frente a las 95 y 17 de su antecesor. Como el V3 Pro, no tiene Bluetooth y también funciona con cable USB-C. Si compras hoy y quieres lo último, empieza por él.
+
+El **Razer Viper V3 Pro** sigue siendo una alternativa muy completa. Está pensado para juegos competitivos: pesa 54 gramos, usa el sensor Focus Pro de hasta 35.000 DPI, tiene switches ópticos y trae en la caja el receptor HyperPolling que le permite llegar a 8000 Hz en modo inalámbrico. Con cable funciona hasta 1000 Hz, ideal para seguir jugando mientras carga. Si buscas un mouse liviano para shooters y quieres la opción de probar polling rates altos, es una de las alternativas más completas.
 
 Si además vas a cambiar el teclado, la guía sobre [cómo elegir un teclado mecánico](/guias/como-elegir-teclado-mecanico/) explica formato, switches y conexión.

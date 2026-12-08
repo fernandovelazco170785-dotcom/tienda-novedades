@@ -6,6 +6,8 @@ categoria: perifericos
 productos:
   - id: teclado-aula-f75-pro
     motivo: Formato 75% de 81 teclas con fila F, flechas dedicadas y perilla. Conexión por cable USB-C, 2,4 GHz y Bluetooth 5.0 con hasta cinco dispositivos, batería de 4000 mAh y hot-swap para switches de 3 y 5 pines.
+  - id: mouse-razer-viper-v4-pro
+    motivo: "Sucesor del Viper V3 Pro: simétrico, de unos 49 gramos, con sensor Focus Pro 50K y 8000 Hz con su receptor. Aprovecha el espacio que libera un teclado compacto. Según Razer, hasta 180 horas de batería a 1000 Hz."
   - id: mouse-razer-viper-v3-pro
     motivo: "Mouse simétrico de unos 54 gramos con sensor Focus Pro 35K y switches ópticos: aprovecha el espacio que libera un teclado compacto. Razer indica hasta 95 horas de batería a 1000 Hz."
 faq:
@@ -90,9 +92,11 @@ Para un tamaño pensado tanto para el escritorio como para moverse, la conexión
 
 Conviene si quieres liberar espacio para el mouse sin renunciar a la fila F, y si usas el mismo teclado para jugar en la computadora y trabajar con la laptop o el celular.
 
-### Mouse Razer Viper V3 Pro: para aprovechar el espacio que ganas
+### Mouse Razer Viper V4 Pro o V3 Pro: para aprovechar el espacio que ganas
 
-Un teclado compacto rinde de verdad cuando el mouse puede moverse a gusto. El [Razer Viper V3 Pro](/producto/mouse-razer-viper-v3-pro/) es simétrico y pesa unos 54 gramos, ideal para quienes juegan con sensibilidad baja y hacen movimientos amplios. Usa el sensor Focus Pro 35K de segunda generación y switches ópticos. Según Razer, la batería llega hasta 95 horas a 1000 Hz y baja a unas 17 horas a 8000 Hz.
+Un teclado compacto rinde de verdad cuando el mouse puede moverse a gusto. La opción más nueva es el [Razer Viper V4 Pro](/producto/mouse-razer-viper-v4-pro/), sucesor del V3 Pro: también es simétrico, baja a unos 49 gramos y estrena el sensor Focus Pro 50K de tercera generación. Según Razer, su batería llega hasta 180 horas a 1000 Hz.
+
+Como alternativa sigue el [Razer Viper V3 Pro](/producto/mouse-razer-viper-v3-pro/) es simétrico y pesa unos 54 gramos, ideal para quienes juegan con sensibilidad baja y hacen movimientos amplios. Usa el sensor Focus Pro 35K de segunda generación y switches ópticos. Según Razer, la batería llega hasta 95 horas a 1000 Hz y baja a unas 17 horas a 8000 Hz.
 
 Conviene si juegas shooters competitivos y acabas de pasar a un teclado más chico para ganar espacio en el escritorio.
 

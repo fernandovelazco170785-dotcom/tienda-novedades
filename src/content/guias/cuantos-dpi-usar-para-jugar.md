@@ -4,6 +4,8 @@ descripcion: Qué DPI usar en shooters, MOBA y uso diario, cómo calcular el eDP
 busqueda: cuántos DPI usar para jugar
 categoria: perifericos
 productos:
+  - id: mouse-razer-viper-v4-pro
+    motivo: "Sucesor del Viper V3 Pro: unos 49 gramos, sensor Focus Pro 50K de tercera generación y 8000 Hz con su receptor de 2,4 GHz. Como su antecesor, te deja quedarte en 400, 800 o 1600 DPI desde el software sin perder fidelidad."
   - id: mouse-razer-viper-v3-pro
     motivo: Pesa 54 gramos, lo que ayuda con las sensibilidades bajas que exigen mover el brazo, y su sensor Focus Pro permite quedarse en 400, 800 o 1600 DPI sin perder fidelidad. Tiene switches ópticos y hasta 95 horas de batería a 1000 Hz.
   - id: monitor-gamer-aoc-q27g3xmn
@@ -100,7 +102,13 @@ En el escritorio de Windows, un monitor de mayor resolución tiene más píxeles
 
 ## Productos de la selección y cuándo conviene cada uno
 
-### Mouse: Razer Viper V3 Pro
+### Mouse: Razer Viper V4 Pro, la opción más nueva
+
+El [Razer Viper V4 Pro](/producto/mouse-razer-viper-v4-pro/) es el sucesor del V3 Pro y sigue la misma idea: un mouse simétrico y muy liviano para sensibilidades bajas. Baja a unos 49 gramos y estrena el sensor Focus Pro 50K de tercera generación, que llega a 50.000 DPI; otra vez, lo importante no es ese máximo, sino que puedes fijar 400, 800 o 1600 DPI desde el software. Llega a 8000 Hz con su receptor de 2,4 GHz y, según Razer, la batería dura hasta 180 horas a 1000 Hz y unas 45 horas a 8000 Hz.
+
+Conviene si buscas lo más actual de la línea. El V3 Pro, que describo abajo, queda como alternativa.
+
+### Mouse: Razer Viper V3 Pro, la alternativa
 
 El [Razer Viper V3 Pro](/producto/mouse-razer-viper-v3-pro/) encaja con lo que buscan quienes juegan con DPI bajos. Pesa 54 gramos, así que los movimientos largos de brazo cansan poco. Su sensor Focus Pro llega a 35.000 DPI, pero el punto no es usar ese máximo: es que el ajuste se hace desde el software de Razer y puedes quedarte en 400, 800 o 1600 sin perder fidelidad. Tiene switches ópticos en los clics y conexión inalámbrica con un receptor que permite llegar a 8000 Hz de polling rate. Según Razer, la batería dura hasta 95 horas a 1000 Hz y unas 17 horas a 8000 Hz, así que conviene dejarlo en 1000 Hz salvo que tu equipo aproveche más.
 
