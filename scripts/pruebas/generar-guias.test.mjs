@@ -357,12 +357,16 @@ test('pide priorizar los productos de la categoría con menos guías', async () 
   const n = primeros.map((id) => citas.get(id) ?? 0);
   assert.deepEqual(n, [...n].sort((a, b) => a - b));
 
-  // Las guías generadas en la misma ejecución también cuentan.
+  // Las guías generadas en la misma ejecución también cuentan. La lista esperada sale del catálogo, no
+  // se escribe a mano: el bot del catálogo agrega productos antes de correr npm test.
   const sinGuias = { ...ctx, existentes: [] };
   const prioridad = (c) => mensajeGuia(c).split('\n').find((l) => l.startsWith('Prioriza'));
-  assert.match(prioridad(sinGuias), /\(0 guías cada uno\): teclado-aula-f75-pro, mouse-razer-viper-v3-pro\.$/);
+  const ids = deLaCategoria.map((p) => p.id);
+  assert.ok(ids.includes('mouse-razer-viper-v3-pro') && ids.length >= 2, 'la prueba necesita el mouse y otro periférico');
+  assert.ok(prioridad(sinGuias).endsWith(`(0 guías cada uno): ${ids.join(', ')}.`), prioridad(sinGuias));
   const conUna = { ...sinGuias, generadas: [armarGuia(entradaValida(), categoria, HOY)] }; // cita el mouse
-  assert.match(prioridad(conUna), /\(0 guías cada uno\): teclado-aula-f75-pro\.$/);
+  const sinElMouse = ids.filter((id) => id !== 'mouse-razer-viper-v3-pro');
+  assert.ok(prioridad(conUna).endsWith(`(0 guías cada uno): ${sinElMouse.join(', ')}.`), prioridad(conUna));
 
   // Con un tema pedido por el dueño, no se le impone otro.
   assert.ok(!mensajeGuia({ ...ctx, tema: 'mousepad gamer' }).includes('Prioriza'));
