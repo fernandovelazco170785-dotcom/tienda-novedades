@@ -207,5 +207,49 @@
     "url_afiliado": "https://www.amazon.com/s?k=Corsair+RM750x+ATX+3.1+750W+80+Plus+Gold+fully+modular&tag=tiendanovedad-20",
     "destacado": false,
     "fecha_agregado": "2026-12-03"
+  },
+  {
+    "id": "mouse-razer-viper-v4-pro",
+    "asin": "",
+    "titulo": "Mouse gamer inalámbrico Razer Viper V4 Pro, ultraligero, 8000 Hz, botones laterales mecánicos",
+    "categoria": "perifericos",
+    "descripcion_corta": "Pensado para shooters competitivos: sondeo inalámbrico real de 8000 Hz y latencia de movimiento muy baja para que el puntero siga tu mano al instante. Ten en cuenta que a 8000 Hz la batería dura menos y el PC trabaja más.",
+    "imagen": "",
+    "url_afiliado": "https://www.amazon.com/s?k=Razer+Viper+V4+Pro&tag=tiendanovedad-20",
+    "destacado": false,
+    "fecha_agregado": "2026-12-08"
+  },
+  {
+    "id": "monitor-gamer-asus-rog-swift-oled-pg32ucdm-gen3",
+    "asin": "",
+    "titulo": "Monitor gamer ASUS ROG Swift OLED PG32UCDM Gen3 de 32\", 4K QD-OLED, 240 Hz",
+    "categoria": "monitores",
+    "descripcion_corta": "Si juegas y también editas fotos o video, une la nitidez del 4K en 32\" con el contraste y la velocidad de un panel QD-OLED a 240 Hz. Para llegar a 4K a altas tasas necesitas una tarjeta gráfica potente, y conviene evitar imágenes fijas por horas.",
+    "imagen": "",
+    "url_afiliado": "https://www.amazon.com/s?k=ASUS+ROG+Swift+OLED+PG32UCDM+Gen3&tag=tiendanovedad-20",
+    "destacado": false,
+    "fecha_agregado": "2026-12-08"
+  },
+  {
+    "id": "ssd-portatil-sandisk-extreme-pro-usb4",
+    "asin": "",
+    "titulo": "SSD portátil SanDisk Extreme PRO USB4, más de 3.000 MB/s, IP65 y resistente a caídas de 2 m",
+    "categoria": "almacenamiento",
+    "descripcion_corta": "Te sirve si mueves videos o proyectos pesados y quieres una unidad rápida que aguante la mochila, con protección IP65 contra polvo y agua. Para llegar a su velocidad tu equipo necesita un puerto USB4 o Thunderbolt.",
+    "imagen": "",
+    "url_afiliado": "https://www.amazon.com/s?k=SanDisk+Extreme+PRO+Portable+SSD+USB4&tag=tiendanovedad-20",
+    "destacado": false,
+    "fecha_agregado": "2026-12-08"
+  },
+  {
+    "id": "ssd-portatil-seagate-ultra-compact",
+    "asin": "",
+    "titulo": "SSD portátil Seagate Ultra Compact, USB 3.2 Gen 2, tamaño de bolsillo, IP54",
+    "categoria": "almacenamiento",
+    "descripcion_corta": "Es tan pequeño que lo llevas colgado del llavero o en el bolsillo, y sirve para respaldos y para pasar archivos entre equipos. Usa USB 3.2 Gen 2, así que ronda los 900 MB/s, la mitad que un T9, pero rinde de sobra para el uso diario.",
+    "imagen": "",
+    "url_afiliado": "https://www.amazon.com/s?k=Seagate+Ultra+Compact+SSD&tag=tiendanovedad-20",
+    "destacado": false,
+    "fecha_agregado": "2026-12-08"
   }
 ]
