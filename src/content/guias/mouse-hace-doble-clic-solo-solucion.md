@@ -4,6 +4,8 @@ descripcion: Por qué tu mouse hace doble clic solo, cómo descartar Windows y e
 busqueda: mouse hace doble clic solo solución
 categoria: perifericos
 productos:
+  - id: mouse-razer-viper-v4-pro
+    motivo: "Sucesor del Viper V3 Pro con switches ópticos de cuarta generación en los clics principales, sin contactos metálicos que se desgasten. Pesa unos 49 gramos y, según Razer, su batería llega hasta 180 horas a 1000 Hz."
   - id: mouse-razer-viper-v3-pro
     motivo: Usa switches ópticos de tercera generación, sin contactos metálicos que se oxiden, con 90 millones de clics anunciados según Razer. Es un reemplazo que evita la causa más común del doble clic.
   - id: teclado-aula-f75-pro
@@ -88,7 +90,11 @@ Forma, peso, sensor y conexión siguen siendo la base de cualquier elección. La
 
 ## El mouse y el teclado de la selección
 
-### Razer Viper V3 Pro: para no volver a sufrir el doble clic
+### Razer Viper V4 Pro: la opción más nueva contra el doble clic
+
+El [Razer Viper V4 Pro](/producto/mouse-razer-viper-v4-pro/) es el sucesor del V3 Pro y mantiene lo que importa para esta guía: switches ópticos en los clics principales, ahora de cuarta generación. Como funcionan con luz y no con contactos metálicos, no sufren el desgaste que provoca el doble clic. Además baja a unos 49 gramos, usa el sensor Focus Pro 50K de tercera generación y, según Razer, su batería llega hasta 180 horas a 1000 Hz. Conviene si vas a cambiar de mouse y quieres el modelo más actual de la línea.
+
+### Razer Viper V3 Pro: la alternativa para no volver a sufrir el doble clic
 
 El **Razer Viper V3 Pro** usa switches ópticos Razer de tercera generación, con una vida anunciada de 90 millones de clics y sin retraso de debounce, según Razer. Al no tener contactos metálicos en los botones principales, está a salvo del desgaste que causa el doble clic. Además pesa 54 gramos, usa el sensor Focus Pro 35K de segunda generación y trae en la caja el receptor para llegar a 8000 Hz. Conviene si juegas shooters o pasas muchas horas con el mouse y quieres uno que no te haga pasar por esto otra vez.
 

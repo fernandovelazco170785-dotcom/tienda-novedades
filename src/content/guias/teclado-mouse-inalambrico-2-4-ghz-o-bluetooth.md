@@ -6,6 +6,8 @@ categoria: perifericos
 productos:
   - id: teclado-aula-f75-pro
     motivo: "Teclado tri-mode: cable USB-C, receptor de 2,4 GHz y Bluetooth 5.0. Sirve para jugar con receptor y pasarlo a la laptop por Bluetooth. Batería de 4000 mAh, formato 75% y switches hot-swap."
+  - id: mouse-razer-viper-v4-pro
+    motivo: "Sucesor del Viper V3 Pro con la misma lógica: no tiene Bluetooth, funciona con su receptor de 2,4 GHz o con cable USB-C. Pesa unos 49 g, llega a 8000 Hz y, según Razer, su batería dura hasta 180 horas a 1000 Hz."
   - id: mouse-razer-viper-v3-pro
     motivo: "Ejemplo de mouse pensado solo para el receptor: no tiene Bluetooth, funciona por 2,4 GHz o cable. Pesa 54 g y su receptor llega a 8000 Hz, ideal para jugar en un escritorio fijo."
 faq:
@@ -14,7 +16,7 @@ faq:
   - pregunta: ¿Si el receptor dice 2,4 GHz y el Bluetooth también usa 2,4 GHz, no son lo mismo?
     respuesta: Usan la misma banda de radio, pero no el mismo sistema. El modo que los fabricantes llaman 2,4 GHz se conecta a un receptor USB dedicado con protocolo propio; el Bluetooth es un estándar universal que se conecta al chip Bluetooth del equipo sin receptor.
   - pregunta: ¿El Razer Viper V3 Pro se puede conectar por Bluetooth?
-    respuesta: No. El Viper V3 Pro funciona solo con su receptor de 2,4 GHz o con cable USB-C. Si necesitas un mouse para la laptop o la tablet sin ocupar un puerto, busca un modelo que incluya Bluetooth.
+    respuesta: No, y tampoco su sucesor, el Viper V4 Pro. Los dos funcionan solo con su receptor de 2,4 GHz o con cable USB-C. Si necesitas un mouse para la laptop o la tablet sin ocupar un puerto, busca un modelo que incluya Bluetooth.
   - pregunta: ¿Puedo usar el AULA F75 Pro con la laptop y la computadora a la vez?
     respuesta: Sí. Al tener cable, receptor de 2,4 GHz y Bluetooth 5.0, puedes dejarlo con receptor en la computadora de escritorio y emparejarlo por Bluetooth con la laptop o la tablet, cambiando de equipo sin desconectar nada.
   - pregunta: ¿Por qué mi mouse inalámbrico se corta o salta?
@@ -79,7 +81,11 @@ El [AULA F75 Pro](/producto/teclado-aula-f75-pro/) es un buen ejemplo de teclado
 
 Conviene si quieres un solo teclado para varios equipos o si alternas entre trabajar y jugar.
 
-### Mouse Razer Viper V3 Pro: pensado solo para el receptor
+### Mouse Razer Viper V4 Pro: la opción más nueva, también solo con receptor
+
+El [Razer Viper V4 Pro](/producto/mouse-razer-viper-v4-pro/) es el sucesor del V3 Pro y sigue la misma lógica: **no tiene Bluetooth**. Se conecta con su receptor de 2,4 GHz, que le permite llegar a 8000 Hz, o con cable USB-C. Pesa unos 49 gramos, usa el sensor Focus Pro 50K de tercera generación y, según Razer, su batería dura hasta 180 horas a 1000 Hz. Conviene si quieres lo más actual para jugar en un escritorio fijo; el V3 Pro queda como alternativa.
+
+### Mouse Razer Viper V3 Pro: la alternativa, también solo con receptor
 
 El [Razer Viper V3 Pro](/producto/mouse-razer-viper-v3-pro/) va en la dirección contraria: **no tiene Bluetooth**. Funciona con su receptor de 2,4 GHz o con cable, porque está diseñado para juegos competitivos, donde lo que importa es la menor latencia posible. Pesa 54 gramos, usa el sensor Focus Pro de 35.000 DPI y su receptor le permite llegar a 8000 Hz de polling rate.
 

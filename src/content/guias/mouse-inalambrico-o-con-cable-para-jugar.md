@@ -4,6 +4,8 @@ descripcion: "Retraso, batería, arrastre del cable y precio: qué cambia entre 
 busqueda: mouse inalámbrico o con cable para jugar
 categoria: perifericos
 productos:
+  - id: mouse-razer-viper-v4-pro
+    motivo: "Sucesor del Viper V3 Pro: unos 49 gramos, sensor Focus Pro 50K de tercera generación y 8000 Hz con su receptor de 2,4 GHz. Según Razer, hasta 180 horas de batería a 1000 Hz, y cuando se agota sigues jugando con cable USB-C."
   - id: mouse-razer-viper-v3-pro
     motivo: Inalámbrico de 54 gramos con receptor de 2,4 GHz que también funciona con cable mientras carga por USB-C. Según Razer, hasta 95 horas de batería a 1000 Hz, y trae switches ópticos que evitan el doble clic.
   - id: teclado-aula-f75-pro
@@ -87,7 +89,13 @@ Si llevas el mouse de un lado a otro, el inalámbrico es mucho más cómodo: no 
 
 ## Productos de la selección y cuándo conviene cada uno
 
-### Razer Viper V3 Pro: para quien quiere dejar el cable sin perder nada
+### Razer Viper V4 Pro: la opción inalámbrica más nueva
+
+El [Razer Viper V4 Pro](/producto/mouse-razer-viper-v4-pro/) es el sucesor del V3 Pro y lleva el argumento del inalámbrico un paso más allá. Pesa unos 49 gramos, usa el sensor Focus Pro 50K de tercera generación y llega a 8000 Hz con su receptor de 2,4 GHz. Lo que más pesa en esta comparación es la batería: según Razer, dura hasta 180 horas a 1000 Hz y unas 45 horas a 8000 Hz, casi el doble que su antecesor, así que lo cargas mucho menos. Y si se agota, también funciona con cable USB-C.
+
+Conviene si quieres lo más actual de la línea. El V3 Pro queda como alternativa.
+
+### Razer Viper V3 Pro: la alternativa para dejar el cable sin perder nada
 
 El [Razer Viper V3 Pro](/producto/mouse-razer-viper-v3-pro/) es un buen ejemplo de por qué el inalámbrico ya compite de igual a igual. Pesa 54 gramos, así que no carga el peso extra que antes tenían los mouses con batería. Usa un sensor de hasta 35.000 DPI y switches ópticos en los clics, que evitan el doble clic que con el tiempo sufren los switches mecánicos (si ya te pasó, revisa nuestra guía de [mouse que hace doble clic solo](/guias/mouse-hace-doble-clic-solo-solucion/)).
 
