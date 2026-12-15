@@ -251,5 +251,60 @@
     "url_afiliado": "https://www.amazon.com/s?k=Seagate+Ultra+Compact+SSD&tag=tiendanovedad-20",
     "destacado": false,
     "fecha_agregado": "2026-12-08"
+  },
+  {
+    "id": "monitor-gamer-dell-alienware-aw2725q",
+    "asin": "",
+    "titulo": "Monitor gamer Dell Alienware AW2725Q de 27\", 4K QD-OLED, 240 Hz",
+    "categoria": "monitores",
+    "descripcion_corta": "Te sirve si quieres imagen 4K OLED con mucha fluidez en un tamaño de 27\" que cabe en cualquier escritorio. Ten en cuenta que para jugar a 4K y 240 Hz necesitas una tarjeta gráfica potente.",
+    "imagen": "",
+    "url_afiliado": "https://www.amazon.com/s?k=Dell+Alienware+AW2725Q&tag=tiendanovedad-20",
+    "destacado": false,
+    "fecha_agregado": "2026-12-15"
+  },
+  {
+    "id": "ssd-portatil-lacie-rugged-ssd4",
+    "asin": "",
+    "titulo": "SSD portátil LaCie Rugged SSD4, USB4 40 Gbps, unos 3.200 MB/s, IP54 y resistente a caídas de 3 m",
+    "categoria": "almacenamiento",
+    "descripcion_corta": "Para editar video o mover proyectos pesados fuera de casa: lee y escribe a más de 3.000 MB/s y aguanta golpes y polvo. Solo alcanza esa velocidad en puertos USB4 o Thunderbolt; en USB común va más lento.",
+    "imagen": "",
+    "url_afiliado": "https://www.amazon.com/s?k=LaCie+Rugged+SSD4&tag=tiendanovedad-20",
+    "destacado": false,
+    "fecha_agregado": "2026-12-15"
+  },
+  {
+    "id": "ssd-portatil-crucial-x10",
+    "asin": "",
+    "titulo": "SSD portátil Crucial X10, USB 3.2 Gen 2x2, unos 1.800 MB/s, IP65 y caídas de 3 m",
+    "categoria": "almacenamiento",
+    "descripcion_corta": "Te sirve para respaldar mucho contenido en un disco pequeño y resistente al agua, al polvo y a las caídas. Para llegar a su velocidad máxima necesitas un puerto USB 3.2 Gen 2x2; en otros puertos rinde menos.",
+    "imagen": "",
+    "url_afiliado": "https://www.amazon.com/s?k=Crucial+X10+Portable+SSD&tag=tiendanovedad-20",
+    "destacado": false,
+    "fecha_agregado": "2026-12-15"
+  },
+  {
+    "id": "ssd-samsung-990-pro-2tb",
+    "asin": "",
+    "titulo": "SSD NVMe Samsung 990 PRO 2 TB, PCIe 4.0, M.2 2280, hasta 7.450 MB/s",
+    "categoria": "componentes",
+    "descripcion_corta": "Para quien arma o mejora un PC y quiere un SSD rápido y estable para el sistema, juegos o edición, con caché DRAM que sostiene la velocidad en copias largas. Necesitas una ranura M.2 2280; rinde al máximo en una PCIe 4.0.",
+    "imagen": "",
+    "url_afiliado": "https://www.amazon.com/s?k=Samsung+990+PRO+2TB+MZ-V9P2T0&tag=tiendanovedad-20",
+    "destacado": false,
+    "fecha_agregado": "2026-12-15"
+  },
+  {
+    "id": "ssd-wd-black-sn850x-2tb",
+    "asin": "",
+    "titulo": "SSD NVMe WD_BLACK SN850X 2 TB, PCIe 4.0, M.2 2280, hasta 7.300 MB/s",
+    "categoria": "componentes",
+    "descripcion_corta": "Pensado para gamers que quieren más espacio para juegos y cargas rápidas, con Modo Juego 2.0 en su software. Usa una ranura M.2 2280 PCIe 4.0; si tu placa no trae disipador M.2, considera la versión con disipador.",
+    "imagen": "",
+    "url_afiliado": "https://www.amazon.com/s?k=WD_BLACK+SN850X+2TB&tag=tiendanovedad-20",
+    "destacado": false,
+    "fecha_agregado": "2026-12-15"
   }
 ]
