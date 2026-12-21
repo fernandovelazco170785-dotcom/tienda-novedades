@@ -306,5 +306,27 @@
     "url_afiliado": "https://www.amazon.com/s?k=WD_BLACK+SN850X+2TB&tag=tiendanovedad-20",
     "destacado": false,
     "fecha_agregado": "2026-12-15"
+  },
+  {
+    "id": "monitor-gamer-msi-mpg-271qrx-qd-oled",
+    "asin": "",
+    "titulo": "Monitor gamer MSI MPG 271QRX QD-OLED de 27\", QHD, 360 Hz, USB-C",
+    "categoria": "monitores",
+    "descripcion_corta": "Sirve si juegas shooters competitivos y quieres la respuesta casi instantánea del OLED con una tasa de refresco de 360 Hz. Para usar esa frecuencia en QHD necesitas una tarjeta gráfica potente y conexión DisplayPort.",
+    "imagen": "",
+    "url_afiliado": "https://www.amazon.com/s?k=MSI+MPG+271QRX+QD-OLED&tag=tiendanovedad-20",
+    "destacado": false,
+    "fecha_agregado": "2026-12-21"
+  },
+  {
+    "id": "ssd-portatil-samsung-t7-shield",
+    "asin": "",
+    "titulo": "SSD portátil Samsung T7 Shield, USB 3.2 Gen 2, unos 1.000 MB/s, IP65, de 1 a 4 TB",
+    "categoria": "almacenamiento",
+    "descripcion_corta": "Te sirve si llevas tus respaldos o fotos de viaje en la mochila: tiene carcasa de goma resistente a golpes y certificación IP65 contra polvo y agua. Va por USB 3.2 Gen 2, así que en puertos USB 2.0 será mucho más lento.",
+    "imagen": "",
+    "url_afiliado": "https://www.amazon.com/s?k=Samsung+T7+Shield+MU-PE2T0S&tag=tiendanovedad-20",
+    "destacado": false,
+    "fecha_agregado": "2026-12-21"
   }
 ]
