@@ -328,5 +328,27 @@
     "url_afiliado": "https://www.amazon.com/s?k=Samsung+T7+Shield+MU-PE2T0S&tag=tiendanovedad-20",
     "destacado": false,
     "fecha_agregado": "2026-12-21"
+  },
+  {
+    "id": "monitor-lg-27gm950b",
+    "asin": "",
+    "titulo": "Monitor gamer LG 27GM950B de 27\", 5K Mini LED, 165 Hz con modo dual",
+    "categoria": "monitores",
+    "descripcion_corta": "Pantalla 5K de 27\" con Mini LED y 165 Hz, para quien trabaja con texto o fotos y también juega. Su modo dual sube la tasa de refresco bajando la resolución; para jugar a 5K necesitas una gráfica potente.",
+    "imagen": "",
+    "url_afiliado": "https://www.amazon.com/s?k=LG+27GM950B-B&tag=tiendanovedad-20",
+    "destacado": false,
+    "fecha_agregado": "2026-12-28"
+  },
+  {
+    "id": "monitor-gamer-dell-alienware-aw3926qw",
+    "asin": "",
+    "titulo": "Monitor gamer ultrawide Dell Alienware AW3926QW de 39\", 5K2K, OLED",
+    "categoria": "monitores",
+    "descripcion_corta": "Ultrawide de 39\" con resolución 5K2K y panel OLED, para juegos inmersivos y para trabajar con varias ventanas lado a lado. Ocupa mucho escritorio y mover tantos píxeles en juegos exige una tarjeta gráfica de gama alta.",
+    "imagen": "",
+    "url_afiliado": "https://www.amazon.com/s?k=Dell+Alienware+AW3926QW&tag=tiendanovedad-20",
+    "destacado": false,
+    "fecha_agregado": "2026-12-28"
   }
 ]
